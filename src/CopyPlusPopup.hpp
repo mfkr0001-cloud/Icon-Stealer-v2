@@ -1,30 +1,33 @@
+#pragma once
+
 #include <Geode/Geode.hpp>
-#include <string.h>
+#include <string>
 
 using namespace geode::prelude;
-#define TOTAL_CUSTOMIZATIONS 14 // used to define how many customization catagories there are
+
+#define TOTAL_CUSTOMIZATIONS 14
 
 class CopyPlusPopup final : public Popup {
 public:
     static CopyPlusPopup* create(GJUserScore* const& userDat);
-    // static int getExplosionID(std::string ID);
+
 protected:
-    bool activeIcons[TOTAL_CUSTOMIZATIONS];
-    bool lockedArray[TOTAL_CUSTOMIZATIONS];
+    bool activeIcons[TOTAL_CUSTOMIZATIONS] = {};
+    bool lockedArray[TOTAL_CUSTOMIZATIONS] = {};
 
-    // TODO: use CCArrayExt when i redo some ui elements
-    CCArray* buttons;
+    CCArray* buttons = nullptr;
 
-    // player Profile stats
-    const GJUserScore* m_score;
+    const GJUserScore* m_score = nullptr;
 
     ~CopyPlusPopup();
+
     bool init(GJUserScore* const& userDat);
-    CCMenuItemSpriteExtra* createFormatted(const char* x);
-    CCMenuItemSpriteExtra* createTextButton(const char *buttonName);
+
+    CCMenuItemSpriteExtra* createFormatted(const char* imageName);
+    CCMenuItemSpriteExtra* createTextButton(const char* buttonName);
+
     void lockObject(int index);
-    
-    //button actions 
+
     void onSelect(CCObject* sender);
     void setIcons(CCObject* sender);
     void createInfoPopup(CCObject* sender);
